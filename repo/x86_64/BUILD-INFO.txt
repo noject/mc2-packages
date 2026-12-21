@@ -1,6 +1,6 @@
-MC² 0.1.2-3 for x86_64
+MC² 0.1.2-4 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/8899aecb3fa88de33addab169d0cc62e6687650f
+MC² source: https://github.com/tashckinov/mc2/tree/fbed9390ccd5a5544ff9573cc3b623d64652f64d
 Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
 Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
 WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only)
@@ -9,3 +9,4 @@ Aqua Flow: MC² Personal Use License.
 Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36
 The earlier Aqua Flow wallpaper path is preserved as an alias.
 The mc2-desktop group installs MC² and the removable mc2-wallpapers package.
+Settings now lists and applies installed static and dynamic system wallpapers.
