@@ -1,17 +1,33 @@
-pkgname=mc2
+pkgbase=mc2
+pkgname=('mc2' 'mc2-wallpapers')
 pkgver=$(<"$MC2_SOURCE/VERSION")
 pkgrel=${MC2_PKGREL:-1}
 pkgdesc='MC² Wayland desktop and WindowServer'
 arch=('x86_64')
 url='https://github.com/tashckinov/mc2'
-license=('MIT' 'custom:MC2-Personal-Use')
-depends=('at-spi2-core' 'cairo' 'deepin-seatd' 'fontconfig' 'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 'json-glib' 'libdrm' 'libgcc' 'libglvnd' 'mesa' 'libpng' 'libpulse' 'librsvg' 'libxcb' 'libxkbcommon' 'pango' 'pixman' 'wayland' 'wlroots0.20' 'scenefx' 'zlib' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav' 'systemd' 'pam' 'dbus' 'python' 'polkit-gnome' 'xorg-xwayland' 'foot' 'ttf-dejavu' 'kbd' 'whitesur-icon-theme=2026.09.10-1')
-conflicts=('mc2-wayland-personal')
-replaces=('mc2-wayland-personal')
-backup=('etc/pam.d/mc2-greeter')
-install=mc2.install
+groups=('mc2-desktop')
 options=('!strip' '!debug')
 
-package() {
+package_mc2() {
+    license=('MIT')
+    depends=('at-spi2-core' 'cairo' 'deepin-seatd' 'fontconfig' 'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 'json-glib' 'libdrm' 'libgcc' 'libglvnd' 'mesa' 'libpng' 'libpulse' 'librsvg' 'libxcb' 'libxkbcommon' 'pango' 'pixman' 'wayland' 'wlroots0.20' 'scenefx' 'zlib' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav' 'systemd' 'pam' 'dbus' 'python' 'polkit-gnome' 'xorg-xwayland' 'foot' 'ttf-dejavu' 'kbd' 'whitesur-icon-theme=2026.09.10-1')
+    optdepends=("mc2-wallpapers=$pkgver: Static and dynamic wallpapers")
+    conflicts=('mc2-wayland-personal')
+    replaces=('mc2-wayland-personal')
+    backup=('etc/pam.d/mc2-greeter')
+    install=mc2.install
     cp -a "$MC2_STAGE/." "$pkgdir/"
+    rm -r -- "$pkgdir/usr/local/share/miniwm/wallpapers"
+    rm -- "$pkgdir/usr/local/share/licenses/miniwm-wayland/LICENSE-Aqua-Flow.txt"
+}
+
+package_mc2-wallpapers() {
+    pkgdesc='MC² static and dynamic wallpapers, including Aqua Flow'
+    license=('MIT' 'custom:MC2-Personal-Use')
+    depends=("mc2=$pkgver")
+    install -d "$pkgdir/usr/local/share/miniwm"
+    cp -a "$MC2_STAGE/usr/local/share/miniwm/wallpapers" "$pkgdir/usr/local/share/miniwm/"
+    install -Dm644 "$MC2_SOURCE/assets/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$MC2_STAGE/usr/local/share/licenses/miniwm-wayland/LICENSE-Aqua-Flow.txt" \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE-Aqua-Flow.txt"
 }
