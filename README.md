@@ -27,6 +27,8 @@ Include = /etc/pacman.d/mc2.conf
 Run `sudo pacman -Syu mc2` for the first install or `sudo pacman -Syu`
 to upgrade. The package replaces the old mc2-wayland-personal package.
 The package and the repository databases require trusted signatures.
+Pacman reads the signed repository from repo/x86_64 on main. The release
+page also provides the package files and the WhiteSur source archive.
 
 If this is the first install, create /etc/mc2 with `sudo install -d /etc/mc2` and set MINIWM_EXPERIMENT_UID in
 /etc/mc2/windowserver.conf to the local account UID (`id -u` as that user);
