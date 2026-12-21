@@ -1,0 +1,54 @@
+# MC² Arch package repository
+
+This repository publishes signed packages for x86_64. MC² uses its own
+release version. The code pins the matching assets commit, and the package
+requires the exact approved WhiteSur version.
+
+## Enable this repository
+
+Download the public key from this repository and verify its fingerprint
+against the one below before trusting it. The private key remains on the
+signing machine.
+
+```bash
+gpg --show-keys --with-fingerprint mc2-arch-signing.asc
+sudo pacman-key --add mc2-arch-signing.asc
+sudo pacman-key --lsign-key 1F3E674C6AD647101736F3C95834AD8B54A3AF36
+sudo install -Dm644 arch/mc2.conf /etc/pacman.d/mc2.conf
+sudoedit /etc/pacman.conf
+```
+
+Add the following line once at the end of /etc/pacman.conf.
+
+```ini
+Include = /etc/pacman.d/mc2.conf
+```
+
+Run `sudo pacman -Syu mc2` for the first install or `sudo pacman -Syu`
+to upgrade. The package replaces the old mc2-wayland-personal package.
+The package and the repository databases require trusted signatures.
+
+If this is the first install, set MINIWM_EXPERIMENT_UID in
+/etc/mc2/windowserver.conf to the local account UID (`id -u` as that user);
+then enable the greeter with `sudo systemctl enable mc2-dde-windowserver.service`.
+Use a seat free of other display managers and reboot. MC² reserves tty4 and
+tty5. Open tty3 for maintenance. Existing installations retain their
+WindowServer configuration and autostart.
+
+WhiteSur is the default for new configurations. Static PNGs, Graphite Motion
+and Aqua Flow are installed in /usr/local/share/miniwm/wallpapers.
+To select Aqua Flow as the default moving background, put
+`MINIWM_VIDEO_WALLPAPER=/usr/local/share/miniwm/wallpapers/aqua-flow.mkv`
+in /etc/mc2/windowserver.conf. Aqua Flow uses the MC² personal-use license.
+
+## Publish a release
+
+On the Arch build host, check out an exact MC² commit, initialize assets and
+the Liquid Glass backend at their pinned revisions, then run
+`bash arch/build.sh /path/to/mc2 /path/to/empty-stage`.
+Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
+Sign both packages and create the signed repository with arch/sign-repo.sh
+using the dedicated keyring. Write repo/x86_64/BUILD-INFO.txt with the MC²,
+asset and Liquid Glass commits. Commit the signed files and tag that commit
+with the MC² release version. GitHub Actions verifies the detached signatures
+and publishes the ready repository as the latest GitHub Release.

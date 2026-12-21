@@ -1,0 +1,11 @@
+reserve_mc2_consoles() {
+    systemctl mask getty@tty4.service getty@tty5.service
+}
+
+post_install() {
+    reserve_mc2_consoles
+}
+
+post_upgrade() {
+    reserve_mc2_consoles
+}

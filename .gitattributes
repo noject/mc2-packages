@@ -1,0 +1,7 @@
+*.sh text eol=lf
+PKGBUILD text eol=lf
+*.install text eol=lf
+*.sig binary
+*.db binary
+*.files binary
+*.pkg.tar.zst binary

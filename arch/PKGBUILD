@@ -1,0 +1,17 @@
+pkgname=mc2
+pkgver=$(<"$MC2_SOURCE/VERSION")
+pkgrel=${MC2_PKGREL:-1}
+pkgdesc='MC² Wayland desktop and WindowServer'
+arch=('x86_64')
+url='https://github.com/tashckinov/mc2'
+license=('MIT' 'custom:MC2-Personal-Use')
+depends=('at-spi2-core' 'cairo' 'deepin-seatd' 'fontconfig' 'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 'json-glib' 'libdrm' 'libgcc' 'libglvnd' 'mesa' 'libpng' 'libpulse' 'librsvg' 'libxcb' 'libxkbcommon' 'pango' 'pixman' 'wayland' 'wlroots0.20' 'scenefx' 'zlib' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav' 'systemd' 'pam' 'dbus' 'python' 'polkit-gnome' 'xorg-xwayland' 'foot' 'ttf-dejavu' 'kbd' 'whitesur-icon-theme=2026.09.10-1')
+conflicts=('mc2-wayland-personal')
+replaces=('mc2-wayland-personal')
+backup=('etc/pam.d/mc2-greeter')
+install=mc2.install
+options=('!strip' '!debug')
+
+package() {
+    cp -a "$MC2_STAGE/." "$pkgdir/"
+}

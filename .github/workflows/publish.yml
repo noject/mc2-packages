@@ -1,0 +1,35 @@
+name: Publish signed Arch repository
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency: mc2-arch-release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the release signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          gpg --batch --import mc2-arch-signing.asc
+          fingerprint=$(gpg --batch --with-colons --list-keys | awk -F: '$1=="fpr"{print $10;exit}')
+          test "$fingerprint" = 1F3E674C6AD647101736F3C95834AD8B54A3AF36
+          cd repo/x86_64
+          gpg --verify mc2.db.sig mc2.db
+          gpg --verify mc2.files.sig mc2.files
+          for package in *.pkg.tar.zst; do
+            gpg --verify "$package.sig" "$package"
+          done
+      - name: Upload the repository and publish it as latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "MC² $GITHUB_REF_NAME" --notes-file repo/x86_64/BUILD-INFO.txt
+          gh release upload "$GITHUB_REF_NAME" repo/x86_64/* mc2-arch-signing.asc
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest

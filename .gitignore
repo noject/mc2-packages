@@ -1,0 +1,4 @@
+arch/pkg/
+arch/src/
+arch/*.pkg.tar.zst
+arch/*.pkg.tar.zst.sig
