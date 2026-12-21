@@ -28,7 +28,7 @@ Run `sudo pacman -Syu mc2` for the first install or `sudo pacman -Syu`
 to upgrade. The package replaces the old mc2-wayland-personal package.
 The package and the repository databases require trusted signatures.
 
-If this is the first install, set MINIWM_EXPERIMENT_UID in
+If this is the first install, create /etc/mc2 with `sudo install -d /etc/mc2` and set MINIWM_EXPERIMENT_UID in
 /etc/mc2/windowserver.conf to the local account UID (`id -u` as that user);
 then enable the greeter with `sudo systemctl enable mc2-dde-windowserver.service`.
 Use a seat free of other display managers and reboot. MC² reserves tty4 and
@@ -47,6 +47,7 @@ On the Arch build host, check out an exact MC² commit, initialize assets and
 the Liquid Glass backend at their pinned revisions, then run
 `bash arch/build.sh /path/to/mc2 /path/to/empty-stage`.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
+Place its verified source archive in sources/ for upload alongside the release.
 Sign both packages and create the signed repository with arch/sign-repo.sh
 using the dedicated keyring. Write repo/x86_64/BUILD-INFO.txt with the MC²,
 asset and Liquid Glass commits. Commit the signed files and tag that commit
