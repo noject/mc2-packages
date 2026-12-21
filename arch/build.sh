@@ -27,6 +27,7 @@ sed -i '/^EnvironmentFile=/i Environment=MC2_CLEAR_RENDERER=/usr/local/bin/miniw
 install -Dm644 "$base/systemd/mc2-greeter.pam" "$stage/etc/pam.d/mc2-greeter"
 install -Dm644 "$base/systemd/mc2-windowserver.conf" "$stage/usr/lib/sysusers.d/mc2-windowserver.conf"
 install -Dm644 "$source_dir/LICENSE" "$stage/usr/share/licenses/mc2/LICENSE"
+ln -s aqua-flow.mkv "$stage/usr/local/share/miniwm/wallpapers/aqua_0001-0600.mkv"
 install -d "$stage/usr/lib"
 mv "$stage/usr/local/lib/libliquid_glass_core.so" "$stage/usr/lib/"
 cd "$scripts"
