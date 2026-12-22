@@ -1,6 +1,6 @@
-MC² 0.1.2-6 for x86_64
+MC² 0.1.2-7 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/859875a054b619688a448fe6de4e1ec8f5bd84a4
+MC² source: https://github.com/tashckinov/mc2/tree/6eec37773d8117564bc936316f6178a9e6b3cdad
 Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
 Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
 WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only)
@@ -12,3 +12,4 @@ The mc2-desktop group installs MC² and the removable mc2-wallpapers package.
 Settings now lists and applies installed static and dynamic system wallpapers.
 FBI scrolls smoothly to the complete last row. Selecting a video wallpaper starts playback.
 Dock uses catalog icons for desktop IDs, window classes and unique aliases. Video wallpaper previews play briefly, then pause.
+Dock adds Open and explicit pin/unpin menu labels. Remmina and GNOME Connections have app-scoped Glycin launch exceptions.
