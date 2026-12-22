@@ -1,6 +1,6 @@
-MC² 0.1.2-4 for x86_64
+MC² 0.1.2-5 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/fbed9390ccd5a5544ff9573cc3b623d64652f64d
+MC² source: https://github.com/tashckinov/mc2/tree/3b76e32e4646b26beaad392ccf4a0eabcac1f6a4
 Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
 Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
 WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only)
@@ -10,3 +10,4 @@ Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36
 The earlier Aqua Flow wallpaper path is preserved as an alias.
 The mc2-desktop group installs MC² and the removable mc2-wallpapers package.
 Settings now lists and applies installed static and dynamic system wallpapers.
+FBI scrolls smoothly to the complete last row. Selecting a video wallpaper starts playback.
