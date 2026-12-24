@@ -1,6 +1,6 @@
-MC² 0.1.2-11 for x86_64
+MC² 0.1.2-12 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/b82444250dac05e4782e215cf543c3cd3b122f05
+MC² source: https://github.com/tashckinov/mc2/tree/1ddf66b332b89bb14824dd6029968d855e70936e
 Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
 Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
 WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only)
@@ -19,3 +19,6 @@ Native mc2-screenshot utility adds screen, window and region capture with a Free
 Screenshot capture handles DRM/SceneFX formats and hides the software cursor when pointer overlay is disabled.
 Session wallpapers decode off the WindowServer main loop and fit to the physical output. PNG headers are checked without a full image decode, and libpng warnings no longer abort a readable wallpaper.
 The Change wallpaper window stays light in the light theme.
+Dock width animation keeps the glass edge and fades the Clear rim into the live backdrop.
+Login and lock show profile colors, and Settings includes the Users page with profile cards.
+Wayland clipboard keeps text, PNG and files after the source exits. FBI search copies, cuts and pastes the query.
