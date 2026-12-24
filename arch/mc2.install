@@ -2,10 +2,18 @@ reserve_mc2_consoles() {
     systemctl mask getty@tty4.service getty@tty5.service
 }
 
+install_nautilus_launch() {
+    if [ -x /usr/local/libexec/mc2-dde/mc2-nautilus-cairo ]; then
+        /usr/local/libexec/mc2-dde/mc2-nautilus-cairo
+    fi
+}
+
 post_install() {
     reserve_mc2_consoles
+    install_nautilus_launch
 }
 
 post_upgrade() {
     reserve_mc2_consoles
+    install_nautilus_launch
 }

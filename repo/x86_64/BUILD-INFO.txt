@@ -1,4 +1,4 @@
-MC² 0.1.2-12 for x86_64
+MC² 0.1.2-13 for x86_64
 
 MC² source: https://github.com/tashckinov/mc2/tree/1ddf66b332b89bb14824dd6029968d855e70936e
 Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
@@ -22,3 +22,4 @@ The Change wallpaper window stays light in the light theme.
 Dock width animation keeps the glass edge and fades the Clear rim into the live backdrop.
 Login and lock show profile colors, and Settings includes the Users page with profile cards.
 Wayland clipboard keeps text, PNG and files after the source exits. FBI search copies, cuts and pastes the query.
+File copies from PCManFM-Qt paste into Nautilus. Nautilus starts with the cairo renderer, and a pacman hook restores that launch after a Nautilus update.
