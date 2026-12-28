@@ -47,6 +47,16 @@ To select Aqua Flow as the default moving background, put
 `MINIWM_VIDEO_WALLPAPER=/usr/local/share/miniwm/wallpapers/aqua-flow.mkv`
 in /etc/mc2/windowserver.conf. Aqua Flow uses the MC² personal-use license.
 
+## Install notes
+
+`sudo pacman -Syu` updates MC². MC² Files (`mc2-files`) is part of the `mc2`
+package and is not a separate package. After saving your work, reboot to update
+a running shell. MC² Files does not replace Nautilus. The Wayland executables
+are now `mc2-session`, `mc2-wayland` and `mc2-fx`.
+Run `mc2-developer on` to enable developer mode in the FBI and Dock
+application catalog (off by default); `mc2-developer off` and
+`mc2-developer status` disable it and show the current state.
+
 ## Publish a release
 
 On the Arch build host, check out an exact MC² commit, initialize assets and
