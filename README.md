@@ -52,6 +52,16 @@ in /etc/mc2/windowserver.conf. Aqua Flow uses the MC² personal-use license.
 On the Arch build host, check out an exact MC² commit, initialize assets and
 the Liquid Glass backend at their pinned revisions, then run
 `bash arch/build.sh /path/to/mc2 /path/to/empty-stage`.
+If the host has no Rust toolchain, verify the signature of the `mc2-0.1.2-13`
+package, extract it separately and pass its root as
+`MC2_LIQUID_GLASS_ARTIFACTS=/path/to/extracted` so the two Liquid Glass files
+come from there instead of a source build. For a `git archive` source without
+`.git`, also set
+`MC2_LIQUID_GLASS_REVISION=90b2f00fdd5365b40c89e47b92ccb73219abcb6e` from
+`git ls-tree` of the release commit. When reusing artifacts, the script always
+verifies both SHA-256 values and the pinned Liquid Glass revision. Set
+`MC2_PKGREL=14` for this release; the existing `mc2-wallpapers` version stays
+unchanged.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
 Place its verified source archive in sources/ for upload alongside the release.
 Sign all three packages and create the signed repository with arch/sign-repo.sh
