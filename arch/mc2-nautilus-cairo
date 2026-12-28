@@ -1,0 +1,64 @@
+#!/bin/sh
+set -eu
+desktop_src=/usr/share/applications/org.gnome.Nautilus.desktop
+desktop_dst=/usr/local/share/applications/org.gnome.Nautilus.desktop
+service_dst=/usr/local/share/dbus-1/services/org.gnome.Nautilus.service
+nautilus_bin=/usr/bin/nautilus
+
+[ -x "$nautilus_bin" ] || exit 0
+
+install -d -m755 /usr/local/share/applications /usr/local/share/dbus-1/services
+
+if [ -f "$desktop_src" ]; then
+    if [ -L "$desktop_dst" ] || { [ -e "$desktop_dst" ] && [ ! -f "$desktop_dst" ]; }; then
+        echo "mc2-nautilus-cairo: refusing to write through $desktop_dst" >&2
+    elif [ -f "$desktop_dst" ] && ! (
+        grep -Fqx 'DBusActivatable=false' "$desktop_dst" &&
+        { grep -Fqx 'Exec=env GSK_RENDERER=cairo nautilus --new-window %U' "$desktop_dst" ||
+          grep -Fqx 'Exec=env GSK_RENDERER=cairo nautilus --new-window' "$desktop_dst"; }
+    ); then
+        echo "mc2-nautilus-cairo: leaving existing $desktop_dst" >&2
+    else
+        tmp=$(mktemp)
+        awk '
+            BEGIN { exec_done=0; dbus_done=0 }
+            /^Exec=nautilus --new-window %U$/ && !exec_done {
+                print "Exec=env GSK_RENDERER=cairo nautilus --new-window %U"
+                exec_done=1
+                next
+            }
+            /^Exec=nautilus --new-window$/ {
+                print "Exec=env GSK_RENDERER=cairo nautilus --new-window"
+                next
+            }
+            /^DBusActivatable=/ {
+                print "DBusActivatable=false"
+                dbus_done=1
+                next
+            }
+            /^\[Desktop Action/ && !dbus_done {
+                print "DBusActivatable=false"
+                dbus_done=1
+            }
+            { print }
+            END {
+                if (!dbus_done) print "DBusActivatable=false"
+            }
+        ' "$desktop_src" > "$tmp"
+        install -m644 "$tmp" "$desktop_dst"
+        rm -f "$tmp"
+        update-desktop-database /usr/local/share/applications >/dev/null 2>&1 || true
+    fi
+fi
+
+service_content='[D-BUS Service]
+Name=org.gnome.Nautilus
+Exec=/usr/bin/env GSK_RENDERER=cairo /usr/bin/nautilus --gapplication-service'
+if [ -L "$service_dst" ] || { [ -e "$service_dst" ] && [ ! -f "$service_dst" ]; }; then
+    echo "mc2-nautilus-cairo: refusing to write through $service_dst" >&2
+elif [ -f "$service_dst" ] && ! printf '%s\n' "$service_content" | cmp -s - "$service_dst"; then
+    echo "mc2-nautilus-cairo: leaving existing $service_dst" >&2
+else
+    printf '%s\n' "$service_content" > "$service_dst"
+    chmod 644 "$service_dst"
+fi

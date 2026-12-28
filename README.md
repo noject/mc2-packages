@@ -47,11 +47,31 @@ To select Aqua Flow as the default moving background, put
 `MINIWM_VIDEO_WALLPAPER=/usr/local/share/miniwm/wallpapers/aqua-flow.mkv`
 in /etc/mc2/windowserver.conf. Aqua Flow uses the MC² personal-use license.
 
+## Install notes
+
+`sudo pacman -Syu` updates MC². MC² Files (`mc2-files`) is part of the `mc2`
+package and is not a separate package. After saving your work, reboot to update
+a running shell. MC² Files does not replace Nautilus. The Wayland executables
+are now `mc2-session`, `mc2-wayland` and `mc2-fx`.
+Run `mc2-developer on` to enable developer mode in the FBI and Dock
+application catalog (off by default); `mc2-developer off` and
+`mc2-developer status` disable it and show the current state.
+
 ## Publish a release
 
 On the Arch build host, check out an exact MC² commit, initialize assets and
 the Liquid Glass backend at their pinned revisions, then run
 `bash arch/build.sh /path/to/mc2 /path/to/empty-stage`.
+If the host has no Rust toolchain, verify the signature of the `mc2-0.1.2-13`
+package, extract it separately and pass its root as
+`MC2_LIQUID_GLASS_ARTIFACTS=/path/to/extracted` so the two Liquid Glass files
+come from there instead of a source build. For a `git archive` source without
+`.git`, also set
+`MC2_LIQUID_GLASS_REVISION=90b2f00fdd5365b40c89e47b92ccb73219abcb6e` from
+`git ls-tree` of the release commit. When reusing artifacts, the script always
+verifies both SHA-256 values and the pinned Liquid Glass revision. Set
+`MC2_PKGREL=14` for this release; the existing `mc2-wallpapers` version stays
+unchanged.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
 Place its verified source archive in sources/ for upload alongside the release.
 Sign all three packages and create the signed repository with arch/sign-repo.sh

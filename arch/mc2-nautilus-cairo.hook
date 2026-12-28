@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = nautilus
+
+[Action]
+Description = Keep Nautilus launch on the cairo renderer
+When = PostTransaction
+Exec = /usr/local/libexec/mc2-dde/mc2-nautilus-cairo
