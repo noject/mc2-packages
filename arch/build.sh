@@ -57,7 +57,21 @@ sed -i '/^EnvironmentFile=/i Environment=MC2_CLEAR_RENDERER=/usr/local/bin/miniw
 install -Dm644 "$base/systemd/mc2-greeter.pam" "$stage/etc/pam.d/mc2-greeter"
 install -Dm644 "$base/systemd/mc2-windowserver.conf" "$stage/usr/lib/sysusers.d/mc2-windowserver.conf"
 install -Dm644 "$source_dir/LICENSE" "$stage/usr/share/licenses/mc2/LICENSE"
-ln -s aqua-flow.mkv "$stage/usr/local/share/miniwm/wallpapers/aqua_0001-0600.mkv"
+wallpapers="$stage/usr/local/share/miniwm/wallpapers"
+# Preserve paths used by early packages and manual WindowServer configurations.
+ln -s aqua-flow-light.mkv "$wallpapers/aqua_0001-0600.mkv"
+ln -s aqua-flow-light.mkv "$wallpapers/aqua_0001-0600-light.mkv"
+ln -s aqua-flow-dark.mkv "$wallpapers/aqua_0001-0600-dark.mkv"
+for file in aqua-flow.mkv aqua-flow-light.mkv aqua-flow-dark.mkv aqua-flow-light.png aqua-flow-dark.png; do
+    [[ -s "$wallpapers/$file" ]] || { echo "Missing Aqua Flow asset: $file" >&2; exit 1; }
+done
+# Fail closed if a later make install accidentally reintroduces other bundled wallpapers.
+while IFS= read -r -d '' file; do
+    case ${file##*/} in
+        aqua-flow*.mkv|aqua-flow*.png|aqua_0001-0600*.mkv) ;;
+        *) echo "Unexpected bundled wallpaper: $file" >&2; exit 1 ;;
+    esac
+done < <(find "$wallpapers" -mindepth 1 -maxdepth 1 -print0)
 if [[ -n $prebuilt_liquid_glass ]]; then
     install -Dm755 "$glass_lib" "$stage/usr/lib/libliquid_glass_core.so"
     install -Dm755 "$clear_bin" "$stage/usr/local/bin/miniwm-usa-clear"

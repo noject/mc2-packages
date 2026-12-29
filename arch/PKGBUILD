@@ -10,8 +10,7 @@ options=('!strip' '!debug')
 
 package_mc2() {
     license=('MIT')
-    depends=('at-spi2-core' 'cairo' 'deepin-seatd' 'fontconfig' 'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 'json-glib' 'libdrm' 'libgcc' 'libglvnd' 'mesa' 'libpng' 'libpulse' 'librsvg' 'libxcb' 'libxkbcommon' 'pango' 'pixman' 'wayland' 'wlroots0.20' 'scenefx' 'zlib' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav' 'systemd' 'pam' 'dbus' 'python' 'polkit-gnome' 'xorg-xwayland' 'foot' 'ttf-dejavu' 'kbd' 'whitesur-icon-theme=2026.09.10-1')
-    optdepends=("mc2-wallpapers=$pkgver: Static and dynamic wallpapers")
+    depends=('at-spi2-core' 'cairo' 'deepin-seatd' 'fontconfig' 'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 'json-glib' 'libdrm' 'libgcc' 'libglvnd' 'mesa' 'libpng' 'libpulse' 'librsvg' 'libxcb' 'libxkbcommon' 'pango' 'pixman' 'wayland' 'wlroots0.20' 'scenefx' 'zlib' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav' 'systemd' 'pam' 'dbus' 'python' 'polkit-gnome' 'xorg-xwayland' 'foot' 'ttf-dejavu' 'kbd' 'whitesur-icon-theme=2026.09.10-1' "mc2-wallpapers=$pkgver-$pkgrel")
     conflicts=('mc2-wayland-personal')
     replaces=('mc2-wayland-personal')
     backup=('etc/pam.d/mc2-greeter')
@@ -22,9 +21,9 @@ package_mc2() {
 }
 
 package_mc2-wallpapers() {
-    pkgdesc='MC² static and dynamic wallpapers, including Aqua Flow'
+    pkgdesc='MC² Aqua Flow light and dark wallpapers'
     license=('MIT' 'custom:MC2-Personal-Use')
-    depends=("mc2=$pkgver")
+    depends=()
     install -d "$pkgdir/usr/local/share/miniwm"
     cp -a "$MC2_STAGE/usr/local/share/miniwm/wallpapers" "$pkgdir/usr/local/share/miniwm/"
     install -Dm644 "$MC2_SOURCE/assets/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
