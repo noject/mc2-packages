@@ -1,10 +1,10 @@
-MC² 0.1.2-15 for x86_64
+MC² 0.1.2-16 for x86_64
 
 MC² source: https://github.com/tashckinov/mc2/tree/684108b9076ca6007a83c7a52426e0504e6ff03c
 Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
 Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
 Liquid Glass artifacts reused from the verified signed mc2-0.1.2-14 package; both pinned SHA-256 values checked by arch/build.sh.
-Source archives generated with core.autocrlf=false for Unix line endings.
+Packaging normalizes installed shebang scripts to LF, fixing the mc2-nautilus-cairo CRLF shebang in 0.1.2-15.
 Build host: ssh mc2, /home/bill/mc2-release-684108b.
 WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only).
 Aqua Flow: MC² Personal Use License.
@@ -14,7 +14,8 @@ Includes all merged MC² changes through 684108b: default applications settings,
 The GTK3 app menu bridge is now explicitly built and included in the package.
 Unchanged mc2-wallpapers 0.1.2-3 and WhiteSur 2026.09.10-1 are retained; extracted wallpaper payloads compared equal.
 
-Checks on the exact source snapshot: complete package build (Pixman and SceneFX), check-deps, check-files, check-freeform, check-settings, check-gtk-menu, check-fbi-session, check-control-center, check-control-center-fx, check-notification-center, check-notification-center-fx: PASS.
+Source snapshot test suite: complete package build (Pixman and SceneFX), check-deps, check-files, check-freeform, check-settings, check-gtk-menu, check-fbi-session, check-control-center, check-control-center-fx, check-notification-center, check-notification-center-fx: PASS.
+0.1.2-16 rebuild verified: mc2-nautilus-cairo is LF (2586 -> 2522 bytes), /bin/sh -n passes, and no shebang script in the archive contains CR bytes; mc2-fx is included and matches the prior signed package.
 Package/library contents and ELF dependencies checked; libscenefx-0.5.so matches the official Arch SceneFX package. No missing shared libraries on the build host.
 Detached signatures for all packages and repository databases verified.
 Fresh installation on a separate Hyprland PC and live login after this package install were not tested. No running stand session was replaced during package preparation.
