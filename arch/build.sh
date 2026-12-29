@@ -37,7 +37,7 @@ if [[ -n $prebuilt_liquid_glass ]]; then
     verify_sha "$clear_bin" a6bfac51952718f20bb34e8e760b60f8b06166dc6fd19422b069db55cf955072
     verify_sha "$glass_lib" ec50c20d6c4c612b53166eef32766f291fc2809916312a70c5ea9fefbef3d68b
 fi
-make_targets=(all miniwm-seat-experiment miniwm-seat-experiment-fx mc2-session-services mc2-greeter-auth install)
+make_targets=(all miniwm-seat-experiment miniwm-seat-experiment-fx mc2-session-services mc2-greeter-auth install install-gtk-menu)
 if [[ -z $prebuilt_liquid_glass ]]; then
     make_targets+=(install-material-backend)
 fi
@@ -71,6 +71,9 @@ for tool in mc2-files mc2-developer; do
     [[ -x "$stage/usr/local/bin/$tool" ]] ||
         { echo "Missing executable in stage: $tool" >&2; exit 1; }
 done
+gtk_menu="$stage/usr/local/libexec/mc2-menu/gtk/libmc2gtkmenu.so"
+[[ -f "$gtk_menu" && -r "$gtk_menu" ]] ||
+    { echo "Missing or unreadable GTK menu module: $gtk_menu" >&2; exit 1; }
 files_desktop="$stage/usr/local/share/applications/org.mc2.Files.IntegratedV1.desktop"
 [[ -f "$files_desktop" ]] ||
     { echo 'Missing desktop entry: org.mc2.Files.IntegratedV1.desktop' >&2; exit 1; }
