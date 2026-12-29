@@ -1,30 +1,20 @@
-MC² 0.1.2-14 for x86_64
+MC² 0.1.2-15 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/ddc81edbdd6e25b6425e06529d3f8d2cb6da3a7c
+MC² source: https://github.com/tashckinov/mc2/tree/684108b9076ca6007a83c7a52426e0504e6ff03c
 Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
 Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
-The two Liquid Glass artifacts (libliquid_glass_core.so and miniwm-usa-clear) are reused from the verified signed mc2-0.1.2-13 package.
-WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only)
+Liquid Glass artifacts reused from the verified signed mc2-0.1.2-14 package; both pinned SHA-256 values checked by arch/build.sh.
+Source archives generated with core.autocrlf=false for Unix line endings.
+Build host: ssh mc2, /home/bill/mc2-release-684108b.
+WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only).
 Aqua Flow: MC² Personal Use License.
-
 Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36
-The earlier Aqua Flow wallpaper path is preserved as an alias.
-The mc2-desktop group installs MC² and the removable mc2-wallpapers package.
-Settings now lists and applies installed static and dynamic system wallpapers.
-FBI scrolls smoothly to the complete last row. Selecting a video wallpaper starts playback.
-Dock uses catalog icons for desktop IDs, window classes and unique aliases. Video wallpaper previews play briefly, then pause.
-Dock adds Open and explicit pin/unpin menu labels. Remmina and GNOME Connections have app-scoped Glycin launch exceptions.
-Wallpaper context menus use Freeform ink. SceneFX blur follows the system menu opacity and size.
-FBI adds Open and Add to Dock on right click. Quick wallpaper labels use light ink on glass. Dock keeps complete application IDs.
-Native mc2-screenshot utility adds screen, window and region capture with a Freeform Liquid Glass toolbar, timer, clipboard, thumbnail and pointer toggle.
-Screenshot capture handles DRM/SceneFX formats and hides the software cursor when pointer overlay is disabled.
-Session wallpapers decode off the WindowServer main loop and fit to the physical output. PNG headers are checked without a full image decode, and libpng warnings no longer abort a readable wallpaper.
-The Change wallpaper window stays light in the light theme.
-Dock width animation keeps the glass edge and fades the Clear rim into the live backdrop.
-Login and lock show profile colors, and Settings includes the Users page with profile cards.
-Wayland clipboard keeps text, PNG and files after the source exits. FBI search copies, cuts and pastes the query.
-File copies from PCManFM-Qt paste into Nautilus. Nautilus starts with the cairo renderer, and a pacman hook restores that launch after a Nautilus update.
-MC² Files (mc2-files) is a built-in GIO file manager with grid and list views, multiple selection, batch actions, recursive no-clobber transfers, cross-device moves, Recent Files, context menus and a metadata inspector.
-FBI labels MC² Files and Nautilus distinctly instead of conflating them.
-mc2-developer on|off|status manages developer mode for the FBI and Dock application catalog in both sessions (off by default, stored in ~/.config/miniwm/developer-mode).
-Wayland executables are renamed: miniwm-wayland-session is now mc2-session, miniwm-wayland is now mc2-wayland and miniwm-wayland-fx is now mc2-fx; the old names are removed.
+
+Includes all merged MC² changes through 684108b: default applications settings, GTK3 app menus in the panel, wallpaper preview corners and transitions, Control Center editing/layout/blur, calendar and grouped notification cards.
+The GTK3 app menu bridge is now explicitly built and included in the package.
+Unchanged mc2-wallpapers 0.1.2-3 and WhiteSur 2026.09.10-1 are retained; extracted wallpaper payloads compared equal.
+
+Checks on the exact source snapshot: complete package build (Pixman and SceneFX), check-deps, check-files, check-freeform, check-settings, check-gtk-menu, check-fbi-session, check-control-center, check-control-center-fx, check-notification-center, check-notification-center-fx: PASS.
+Package/library contents and ELF dependencies checked; libscenefx-0.5.so matches the official Arch SceneFX package. No missing shared libraries on the build host.
+Detached signatures for all packages and repository databases verified.
+Fresh installation on a separate Hyprland PC and live login after this package install were not tested. No running stand session was replaced during package preparation.
