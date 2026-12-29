@@ -67,6 +67,13 @@ else
 fi
 install -Dm755 "$scripts/mc2-nautilus-cairo" "$stage/usr/local/libexec/mc2-dde/mc2-nautilus-cairo"
 install -Dm644 "$scripts/mc2-nautilus-cairo.hook" "$stage/usr/share/libalpm/hooks/mc2-nautilus-cairo.hook"
+# Source archives may have CRLF line endings. Normalize only executable text
+# files so installed shebangs remain valid on Unix (and binaries are untouched).
+while IFS= read -r -d '' file; do
+    if [[ $(head -c 2 "$file") == '#!' ]]; then
+        sed -i 's/\r$//' "$file"
+    fi
+done < <(find "$stage" -type f -print0)
 for tool in mc2-files mc2-developer; do
     [[ -x "$stage/usr/local/bin/$tool" ]] ||
         { echo "Missing executable in stage: $tool" >&2; exit 1; }
