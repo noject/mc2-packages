@@ -44,7 +44,8 @@ systemctl is-enabled getty@tty4.service getty@tty5.service
 ```
 
 Обновите систему и установите группу MC² с обоями. Если pacman попросит
-выбрать пакеты группы, нажмите Enter, чтобы установить оба.
+выбрать пакеты группы, нажмите Enter. Обои Aqua Flow устанавливаются также
+автоматически как обязательная зависимость `mc2`.
 
 ```bash
 sudo pacman -Syu mc2-desktop
@@ -110,21 +111,33 @@ sudo systemctl enable mc2-dde-windowserver.service
 Выполните `sudo pacman -Syu`, сохраните работу и перезагрузите компьютер,
 чтобы запустить новые версии оболочки и WindowServer. Настройка
 `windowserver.conf` и автозапуск службы сохраняются.
-Пакет `mc2` заменяет прежний `mc2-wayland-personal`. Если в старом пакете
-обои были встроены, выполните `sudo pacman -Syu mc2-wallpapers` один раз,
-чтобы сохранить их.
+Пакет `mc2` заменяет прежний `mc2-wayland-personal`. Репозиторий `[mc2]`
+должен быть подключён по инструкции выше;
+для ранее установленных вручную пакетов это требуется сделать один раз.
+Начиная с 0.1.2-17 пакет обоев устанавливается и обновляется автоматически,
+в том числе если раньше он не был установлен. Не используйте отдельное `pacman -Sy`:
+обновляйте систему целиком через `sudo pacman -Syu`.
 
 Pacman проверяет подписи пакетов и баз репозитория, опубликованных в
 `repo/x86_64` ветки `main`. Файлы пакетов и архив исходников WhiteSur
 также доступны на странице выпусков.
 
-WhiteSur is the default for new configurations. The optional mc2-wallpapers
-package owns static PNGs, Graphite Motion and Aqua Flow under
-/usr/local/share/miniwm/wallpapers. Remove it with `sudo pacman -R mc2-wallpapers`
-to keep MC² without its bundled wallpapers.
-To select Aqua Flow as the default moving background, put
-`MINIWM_VIDEO_WALLPAPER=/usr/local/share/miniwm/wallpapers/aqua-flow.mkv`
-in /etc/mc2/windowserver.conf. Aqua Flow uses the MC² personal-use license.
+WhiteSur is the default icon theme for new configurations. The required
+mc2-wallpapers package contains only Aqua Flow: matching light and dark
+five-second, 2560×1440, 120 fps videos, with PNG fallback frames/previews.
+Graphite, Graphite Motion, Northern Blue and Warm Sand are no longer bundled.
+Pacman removes the old package-owned files on upgrade; private photos and
+wallpaper settings are not deleted or rewritten.
+
+Aqua Flow is the default background for new configurations; it follows the
+light/dark appearance automatically. Existing wallpaper selections and
+/etc/mc2/windowserver.conf are preserved. To return to the new default, use
+`miniwm-settings reset wallpaper.path` inside an MC² session. An existing
+`MINIWM_VIDEO_WALLPAPER` override still takes precedence; remove that line
+from windowserver.conf to use the new default, or set it to an empty value
+to disable video and use the matching Aqua Flow still frame. Old
+`aqua-flow.mkv` and `aqua_0001-0600*.mkv` paths remain compatible.
+Aqua Flow uses the MC² personal-use license.
 
 ## Install notes
 
@@ -148,13 +161,27 @@ come from there instead of a source build. For a `git archive` source without
 `MC2_LIQUID_GLASS_REVISION=90b2f00fdd5365b40c89e47b92ccb73219abcb6e` from
 `git ls-tree` of the release commit. When reusing artifacts, the script always
 verifies both SHA-256 values and the pinned Liquid Glass revision. Set
-`MC2_PKGREL=15` for this release. The existing `mc2-wallpapers` version stays
-unchanged.
+`MC2_PKGREL=17` for this release. Both split packages use that release number;
+`mc2` requires the matching `mc2-wallpapers` version.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
 Place its verified source archive in sources/ for upload alongside the release.
 Sign all three packages and create the signed repository with arch/sign-repo.sh
 using the dedicated keyring. Write repo/x86_64/BUILD-INFO.txt with the MC²,
 asset and Liquid Glass commits. Commit the signed files and open a PR to
-`main`. Pacman sees the update after the PR is merged into `main`.
-Tag the merged commit with the MC² release version. GitHub Actions verifies the detached signatures
+`main`. The signed repository becomes available to `sudo pacman -Syu` as soon as
+the PR is merged; a GitHub Release is not required for pacman updates.
+Tag the merged commit with `v0.1.2-17`. GitHub Actions verifies the detached signatures
 and publishes the ready repository as the latest GitHub Release.
+
+## Aqua Flow previews
+
+The wallpaper gallery shows one Aqua Flow entry with both variants;
+private photos can still be added separately.
+
+![Aqua Flow wallpaper gallery](screenshots/wallpaper-gallery.png)
+
+[Light desktop](screenshots/aqua-flow-light.png) ·
+[Dark desktop](screenshots/aqua-flow-dark.png)
+
+See [BUILD-INFO.txt](repo/x86_64/BUILD-INFO.txt) for exact revisions,
+verification results and known pre-existing test/environment failures.

@@ -1,21 +1,35 @@
-MC² 0.1.2-16 for x86_64
+MC² 0.1.2-17 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/684108b9076ca6007a83c7a52426e0504e6ff03c
-Assets (v0.1.2): https://github.com/noject/mc2-assets/tree/7f5c53bdff38c582b3f08c4cef85280fbc4b8623
+MC² source: https://github.com/tashckinov/mc2/tree/a4416f883bda98ea1c5fbe500e62ea89f06b1f36
+Assets (VERSION 0.1.2): https://github.com/noject/mc2-assets/tree/bb87f50ae7f310e313bfccb724e12458a50a980e
 Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
-Liquid Glass artifacts reused from the verified signed mc2-0.1.2-14 package; both pinned SHA-256 values checked by arch/build.sh.
-Packaging normalizes installed shebang scripts to LF, fixing the mc2-nautilus-cairo CRLF shebang in 0.1.2-15.
-Build host: ssh mc2, /home/bill/mc2-release-684108b.
-WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only).
-Aqua Flow: MC² Personal Use License.
+Liquid Glass artifacts reused from the verified signed mc2-0.1.2-16 package; both pinned SHA-256 values checked by arch/build.sh and compared against the signed archive.
+Build host: ssh mc2, /home/bill/mc2-release-aqua-17.
+Build environment: PATH=/usr/local/bin:/usr/bin:/bin, PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig, MC2_PKGREL=17.
+WhiteSur source: WhiteSur-icon-theme-2026-09-10.tar.gz (GPL-3.0-only); package 2026.09.10-1 unchanged.
+Aqua Flow light/dark clips and first-frame PNGs: MC² Personal Use License.
+Dark Aqua Flow source: authorized local /usr/local/share/miniwm/wallpapers/aqua_0001-0600-dark.mkv; SHA-256 6004c32e6176b911906634b9a1cae75a0c61ed1bbf85aaecd6372becac715364.
 Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36
 
-Includes all merged MC² changes through 684108b: default applications settings, GTK3 app menus in the panel, wallpaper preview corners and transitions, Control Center editing/layout/blur, calendar and grouped notification cards.
-The GTK3 app menu bridge is now explicitly built and included in the package.
-Unchanged mc2-wallpapers 0.1.2-3 and WhiteSur 2026.09.10-1 are retained; extracted wallpaper payloads compared equal.
+Includes all merged MC² changes through f95fccb: Freeform dark-theme contrast, Files Open With and selection colors, Integrated glass motion and Exposé backdrop fixes.
+Aqua Flow is now the only bundled wallpaper family and the default for new configurations. Matching light/dark 2560x1440, 120 fps, five-second clips follow the session theme. PNGs supply previews and a fallback when video is disabled/unavailable. No Graphite, Graphite Motion, Northern Blue or Warm Sand in the package.
+The gallery has one paired Aqua Flow tile, without duplicate default/PNG tiles; private-photo import and existing user wallpapers remain supported.
+mc2 now requires mc2-wallpapers=0.1.2-17, so pacman -Syu also installs wallpapers if they were previously absent. The wallpaper package no longer depends on mc2, avoiding a dependency cycle. Historical Aqua Flow filenames are compatibility symlinks. User configuration files are not rewritten.
 
-Source snapshot test suite: complete package build (Pixman and SceneFX), check-deps, check-files, check-freeform, check-settings, check-gtk-menu, check-fbi-session, check-control-center, check-control-center-fx, check-notification-center, check-notification-center-fx: PASS.
-0.1.2-16 rebuild verified: mc2-nautilus-cairo is LF (2586 -> 2522 bytes), /bin/sh -n passes, and no shebang script in the archive contains CR bytes; mc2-fx is included and matches the prior signed package.
-Package/library contents and ELF dependencies checked; libscenefx-0.5.so matches the official Arch SceneFX package. No missing shared libraries on the build host.
-Detached signatures for all packages and repository databases verified.
-Fresh installation on a separate Hyprland PC and live login after this package install were not tested. No running stand session was replaced during package preparation.
+Verification:
+- Complete package build: Pixman, SceneFX, WindowServer variants, Freeform, GTK menu bridge: PASS.
+- check-wallpaper-pair, check-deps, check-files, check-freeform, check-settings, check-gtk-menu, check-fbi-session, check-fbi-session-fx, check-control-center, check-control-center-fx, check-notification-center, check-notification-center-fx, check-contrast, check-usa, check-usa-theme, check-freeform-wayland, check-screenshot, check-clipboard, check-displays, check-fbi: PASS.
+- check-files-open-with: PASS under separate headless Weston (initial SSH-only run lacked a display).
+- Targeted Aqua Flow runtime in a private mount namespace: default startup, actual video frames, light/dark switching, private-photo override and explicit empty video override: PASS. Screenshots captured; mean screen RGB was 197.49 (light) versus 80.12 (dark).
+- The same compositor runtime test with AddressSanitizer and UndefinedBehaviorSanitizer: PASS (ASan leak detection disabled for external-library caches).
+- Gallery test under headless Weston: one system Aqua Flow tile, paired preview, no fallback PNG tiles, default/legacy/dark selections and private-photo action: PASS. Weston has no input seat, so GTK emits seat warnings; assertions and capture pass.
+- Signed local-repository pacman -Syu transaction resolution on separate copies of the package database: PASS for upgrade from 0.1.2-16 + wallpapers 0.1.2-3, upgrade without an installed wallpaper package, and fresh installation. All resolve to mc2 + mc2-wallpapers 0.1.2-17 and preserve signature checks. Host package database/files were not changed.
+- Package and repository detached signatures: all verified with the expected fingerprint. Aqua Flow-only payload and compatibility links checked.
+
+Known test limitations, not hidden:
+- check-ssd fails at tests/ssd.c:511 (check_dock_transfer: curved && popup.image->opacity == 0). The identical assertion fails on a separate clean f95fccb main build; this is a pre-existing merged-main failure, not introduced by the wallpaper changes.
+- check-freeform-pointer and check-usa-theme-windowserver pass their functional assertions, but their cleanup exits nonzero because desktop-portal FUSE doc mounts remain busy in temporary directories. These commands are not counted as fully passing.
+- No running stand session or WindowServer service was replaced. Tests use headless/private mount namespaces. A fresh physical-PC install, PAM login and live system-upgrade/reboot remain untested.
+
+Publishing:
+Merge the assets and MC² source branches, then this signed repository into main. The existing [mc2] URL serves main/repo/x86_64; connected users can then run sudo pacman -Syu and reboot. No key change or manual wallpaper install is needed. The GitHub Release/tag is optional for pacman availability.
