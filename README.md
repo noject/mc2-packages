@@ -148,6 +148,15 @@ Run `mc2-developer on` to enable developer mode in the FBI and Dock
 application catalog (off by default); `mc2-developer off` and
 `mc2-developer status` disable it and show the current state.
 
+The default file-manager chooser uses distinct product names: **MC² Files**,
+**Nautilus** and **Dolphin**, rather than two identical localized “Files” entries.
+
+![Default application settings](screenshots/default-file-managers.png)
+
+Foot is an optional terminal emulator, not a required dependency. You may
+use a different terminal and select it in Settings → Default Applications.
+Changing package dependencies does not uninstall an existing Foot installation.
+
 ## Publish a release
 
 On the Arch build host, check out an exact MC² commit, initialize assets and
@@ -161,7 +170,7 @@ come from there instead of a source build. For a `git archive` source without
 `MC2_LIQUID_GLASS_REVISION=90b2f00fdd5365b40c89e47b92ccb73219abcb6e` from
 `git ls-tree` of the release commit. When reusing artifacts, the script always
 verifies both SHA-256 values and the pinned Liquid Glass revision. Set
-`MC2_PKGREL=17` for this release. Both split packages use that release number;
+`MC2_PKGREL=18` for this release. Both split packages use that release number;
 `mc2` requires the matching `mc2-wallpapers` version.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
 Place its verified source archive in sources/ for upload alongside the release.
@@ -170,7 +179,7 @@ using the dedicated keyring. Write repo/x86_64/BUILD-INFO.txt with the MC²,
 asset and Liquid Glass commits. Commit the signed files and open a PR to
 `main`. The signed repository becomes available to `sudo pacman -Syu` as soon as
 the PR is merged; a GitHub Release is not required for pacman updates.
-Tag the merged commit with `v0.1.2-17`. GitHub Actions verifies the detached signatures
+Tag the merged commit with `v0.1.2-18`. GitHub Actions verifies the detached signatures
 and publishes the ready repository as the latest GitHub Release.
 
 ## Aqua Flow previews
