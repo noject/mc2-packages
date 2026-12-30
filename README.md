@@ -170,7 +170,7 @@ come from there instead of a source build. For a `git archive` source without
 `MC2_LIQUID_GLASS_REVISION=90b2f00fdd5365b40c89e47b92ccb73219abcb6e` from
 `git ls-tree` of the release commit. When reusing artifacts, the script always
 verifies both SHA-256 values and the pinned Liquid Glass revision. Set
-`MC2_PKGREL=19` for this release. Both split packages use that release number;
+`MC2_PKGREL=20` for this release. Both split packages use that release number;
 `mc2` requires the matching `mc2-wallpapers` version.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
 Place its verified source archive in sources/ for upload alongside the release.
@@ -179,7 +179,7 @@ using the dedicated keyring. Write repo/x86_64/BUILD-INFO.txt with the MC²,
 asset and Liquid Glass commits. Commit the signed files and open a PR to
 `main`. The signed repository becomes available to `sudo pacman -Syu` as soon as
 the PR is merged; a GitHub Release is not required for pacman updates.
-Tag the merged commit with `v0.1.2-18`. GitHub Actions verifies the detached signatures
+Tag the merged commit with `v0.1.2-20`. GitHub Actions verifies the detached signatures
 and publishes the ready repository as the latest GitHub Release.
 
 ## Aqua Flow previews

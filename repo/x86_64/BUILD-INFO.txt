@@ -1,22 +1,21 @@
-MC² 0.1.2-19 for x86_64
+MC² 0.1.2-20 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/4676f30dc80d277262780fddc6fdf326b20c8b92
-Base: MC² main 827bd7d, including the dark quick wallpaper picker fix.
+MC² source: https://github.com/tashckinov/mc2/tree/2c5a3a9a54c6d27b8860569e66deac5b9af4d52b
+Base: MC² main 2de0fbd, including the latest FBI polish.
 Assets (0.1.2): bb87f50ae7f310e313bfccb724e12458a50a980e.
-Liquid Glass: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e; both artifacts extracted from the signed 0.1.2-18 package and checked against pinned SHA-256 values.
+Liquid Glass: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e; both artifacts extracted from the signed 0.1.2-19 package and checked against pinned SHA-256 values.
 Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36 (unchanged).
 
 Changes:
-- FBI: Tab and Shift+Tab switch categories without clearing the query; arrows select results; Enter activates, and Ctrl+L focuses the search. System applications have their own section below the home grid, and category badges include a back button.
-- Wayland keyboard shortcut capture follows the focused surface. With native Wayland Remmina, Alt+Tab and Win+Tab can go to the remote session, while the local lock shortcut remains available. XWayland Remmina is not covered.
-- The quick wallpaper picker uses light text on a dark background with or without Liquid Glass.
-- mc2 and mc2-wallpapers advance together; Aqua Flow, WhiteSur and the optional Foot dependency are unchanged.
+- The Wayland calendar and notification center slides in from and back out to the right, with no fade. It honors reduced motion and can reverse if reopened mid-transition.
+- The notification center and its blur are clipped to the current monitor below the top bar. The blur does not paint over the top bar or spill onto another output.
+- Control Center and the notification center share a 321-logical-pixel width, aligned cards, proportional tile sizes and larger type.
+- Both split packages advance together; Aqua Flow, WhiteSur and the optional Foot dependency are unchanged.
 
 Verification:
-- Arch package build, including Pixman and SceneFX compositor variants: PASS.
-- check-fbi and check-fbi-session: PASS. The focused shortcut inhibition regression passed; the wider check-ssd stops at the same Dock animation assertion on unchanged main.
+- Wayland Control Center and notification-center suites on Pixman and SceneFX: PASS.
 - Signatures of both split packages, the WhiteSur package and both repository databases: PASS.
-- Isolated signed pacman -Syu resolution: upgrade from 0.1.2-18, upgrade with missing wallpapers, and fresh installation all select mc2 and mc2-wallpapers 0.1.2-19. No Foot dependency added.
-- No physical-PC upgrade, reboot, or Remmina end-to-end session was tested.
+- Isolated signed pacman -Syu resolution: upgrade from 0.1.2-19, upgrade with missing wallpapers, and fresh installation all select mc2 and mc2-wallpapers 0.1.2-20.
+- No physical-PC upgrade was performed.
 
-Publication: merge the source PR and then the signed package PR into main. Users with [mc2] configured can run sudo pacman -Syu and reboot. No key or repository configuration change is needed.
+Publication: merge the source PR and then the signed package PR into main. Users with [mc2] configured can run sudo pacman -Syu and restart the session. No key or repository configuration change is needed.
