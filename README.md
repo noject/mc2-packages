@@ -170,7 +170,7 @@ come from there instead of a source build. For a `git archive` source without
 `MC2_LIQUID_GLASS_REVISION=90b2f00fdd5365b40c89e47b92ccb73219abcb6e` from
 `git ls-tree` of the release commit. When reusing artifacts, the script always
 verifies both SHA-256 values and the pinned Liquid Glass revision. Set
-`MC2_PKGREL=18` for this release. Both split packages use that release number;
+`MC2_PKGREL=19` for this release. Both split packages use that release number;
 `mc2` requires the matching `mc2-wallpapers` version.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
 Place its verified source archive in sources/ for upload alongside the release.
