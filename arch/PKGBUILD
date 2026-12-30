@@ -10,7 +10,8 @@ options=('!strip' '!debug')
 
 package_mc2() {
     license=('MIT')
-    depends=('at-spi2-core' 'cairo' 'deepin-seatd' 'fontconfig' 'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 'json-glib' 'libdrm' 'libgcc' 'libglvnd' 'mesa' 'libpng' 'libpulse' 'librsvg' 'libxcb' 'libxkbcommon' 'pango' 'pixman' 'wayland' 'wlroots0.20' 'scenefx' 'zlib' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav' 'systemd' 'pam' 'dbus' 'python' 'polkit-gnome' 'xorg-xwayland' 'foot' 'ttf-dejavu' 'kbd' 'whitesur-icon-theme=2026.09.10-1' "mc2-wallpapers=$pkgver-$pkgrel")
+    depends=('at-spi2-core' 'cairo' 'deepin-seatd' 'fontconfig' 'freetype2' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 'json-glib' 'libdrm' 'libgcc' 'libglvnd' 'mesa' 'libpng' 'libpulse' 'librsvg' 'libxcb' 'libxkbcommon' 'pango' 'pixman' 'wayland' 'wlroots0.20' 'scenefx' 'zlib' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good' 'gst-libav' 'systemd' 'pam' 'dbus' 'python' 'polkit-gnome' 'xorg-xwayland' 'ttf-dejavu' 'kbd' 'whitesur-icon-theme=2026.09.10-1' "mc2-wallpapers=$pkgver-$pkgrel")
+    optdepends=('foot: Optional Wayland terminal emulator')
     conflicts=('mc2-wayland-personal')
     replaces=('mc2-wayland-personal')
     backup=('etc/pam.d/mc2-greeter')
