@@ -1,34 +1,21 @@
-MC² 0.1.2-18 for x86_64
+MC² 0.1.2-20 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/9a9cbf231d83b0ede0e952d21056017d915bbbc9
-Base: merged main 1953154 (all prior Aqua Flow and 0.1.2-17 fixes retained).
-Assets (VERSION 0.1.2): bb87f50ae7f310e313bfccb724e12458a50a980e, unchanged.
-Liquid Glass source revision: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e.
-Liquid Glass artifacts reused from the verified signed 0.1.2-16 package; both pinned SHA-256 values checked by arch/build.sh.
-Build host: ssh mc2, /home/bill/mc2-release-18.
-Build environment: PATH=/usr/local/bin:/usr/bin:/bin, PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig, MC2_PKGREL=18.
-WhiteSur 2026.09.10-1 package/source archive unchanged (GPL-3.0-only).
-Aqua Flow light/dark assets unchanged (MC² Personal Use License).
-Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36.
+MC² source: https://github.com/tashckinov/mc2/tree/2c5a3a9a54c6d27b8860569e66deac5b9af4d52b
+Base: MC² main 2de0fbd, including the latest FBI polish.
+Assets (0.1.2): bb87f50ae7f310e313bfccb724e12458a50a980e.
+Liquid Glass: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e; both artifacts extracted from the signed 0.1.2-19 package and checked against pinned SHA-256 values.
+Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36 (unchanged).
 
 Changes:
-- Default applications identify org.mc2.Files.IntegratedV1.desktop as MC² Files and org.gnome.Nautilus.desktop / nautilus.desktop as Nautilus, even when both localized desktop names are Files/Файлы. Chooser entries, current selection, tooltips and sorting use the same label function. Dolphin and other applications retain their own names. Desktop IDs and MIME associations are not rewritten.
-- Foot is no longer a required dependency of mc2. It is an optdepend; users may choose another terminal. Updating does not automatically uninstall an existing Foot installation.
-- mc2 and mc2-wallpapers are both 0.1.2-18 to keep the exact wallpaper dependency in sync; wallpaper payloads and compatibility paths are unchanged.
+- The Wayland calendar and notification center slides in from and back out to the right, with no fade. It honors reduced motion and can reverse if reopened mid-transition.
+- The notification center and its blur are clipped to the current monitor below the top bar. The blur does not paint over the top bar or spill onto another output.
+- Control Center and the notification center share a 321-logical-pixel width, aligned cards, proportional tile sizes and larger type.
+- Both split packages advance together; Aqua Flow, WhiteSur and the optional Foot dependency are unchanged.
 
-Verification on mc2:
-- Complete package build including Pixman, SceneFX, WindowServer variants and GTK menu bridge: PASS.
-- check-settings-app-names: PASS for localized MC² Files/Nautilus, legacy Nautilus ID, Dolphin, another desktop entry and an app without a desktop ID.
-- check-settings, check-freeform, check-wallpaper-pair: PASS.
-- GTK page/chooser test under a private headless Weston: PASS; distinct Dolphin, MC² Files and Nautilus entries and MC² Files current selection confirmed. Screenshot: screenshots/default-file-managers.png. Private desktop fixtures and MIME configuration do not modify real user defaults. Headless Weston has no input seat, so GTK emits seat warnings.
-- Actual package .PKGINFO: no depend=foot; optdepend=foot present: PASS.
-- Signed pacman -Syu transaction resolution on separate database copies: PASS for upgrade from 0.1.2-17, upgrade with missing wallpapers, and fresh installation. Foot is absent from all three transaction plans (removed from the copied installed-package database before resolution).
-- Detached signatures of all packages and repository databases: verified with the expected fingerprint. Repository payload SHA-256 values checked.
-- MC² Settings installed on mc2; installed executable matches stage-final SHA-256 f0ff106fb86e4f88233ec12ff025d2bb2a8fc31e79127fdc50662e3826f9ed70. Existing Freeform library matches the build; no library replacement needed. Backup: /home/bill/mc2-release-18/backup/mc2-settings.before.
-- Installed Settings executable starts under separate headless Weston: PASS. No WindowServer service restart or live session replacement needed.
+Verification:
+- Wayland Control Center and notification-center suites on Pixman and SceneFX: PASS.
+- Signatures of both split packages, the WhiteSur package and both repository databases: PASS.
+- Isolated signed pacman -Syu resolution: upgrade from 0.1.2-19, upgrade with missing wallpapers, and fresh installation all select mc2 and mc2-wallpapers 0.1.2-20.
+- No physical-PC upgrade was performed.
 
-Scope/limits:
-This focused release does not rerun the complete 0.1.2-17 regression suite; its known baseline SSD assertion failure and portal/FUSE cleanup failures are documented in the previous release report. A physical-PC installation, native PAM login, full installed-system pacman upgrade and reboot were not tested. Pacman tests resolve transactions without changing the host package database or installing test packages into the host.
-
-Publishing:
-Merge the MC² source branch, then this signed repository into main. Connected users can run sudo pacman -Syu and reboot; no signing-key change is needed. The GitHub tag/release is optional for pacman availability.
+Publication: merge the source PR and then the signed package PR into main. Users with [mc2] configured can run sudo pacman -Syu and restart the session. No key or repository configuration change is needed.
