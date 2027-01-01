@@ -62,7 +62,7 @@ sudoedit /etc/mc2/windowserver.conf
 ```
 
 Если файл уже есть, сохраните его остальные настройки. Добавьте или
-отредактируйте строку `MINIWM_EXPERIMENT_UID=1000`, подставив свой UID
+отредактируйте строку `MC2_EXPERIMENT_UID=1000`, подставив свой UID
 вместо `1000`.
 
 Перед переключением нажмите Ctrl+Alt+F3 и проверьте, что можете войти в
@@ -118,6 +118,11 @@ sudo systemctl enable mc2-dde-windowserver.service
 в том числе если раньше он не был установлен. Не используйте отдельное `pacman -Sy`:
 обновляйте систему целиком через `sudo pacman -Syu`.
 
+При обновлении с MiniWM пакет считывает прежний UID из
+`/etc/mc2/windowserver.conf` и добавляет `MC2_EXPERIMENT_UID`, если новый
+ключ ещё не задан. При первом входе MC² переносит настройки и импортированные
+обои в новые каталоги и сохраняет исходные файлы.
+
 Pacman проверяет подписи пакетов и баз репозитория, опубликованных в
 `repo/x86_64` ветки `main`. Файлы пакетов и архив исходников WhiteSur
 также доступны на странице выпусков.
@@ -132,10 +137,10 @@ wallpaper settings are not deleted or rewritten.
 Aqua Flow is the default background for new configurations; it follows the
 light/dark appearance automatically. Existing wallpaper selections and
 /etc/mc2/windowserver.conf are preserved. To return to the new default, use
-`miniwm-settings reset wallpaper.path` inside an MC² session. An existing
-`MINIWM_VIDEO_WALLPAPER` override still takes precedence; remove that line
-from windowserver.conf to use the new default, or set it to an empty value
-to disable video and use the matching Aqua Flow still frame. Old
+`mc2-settings-cli reset wallpaper.path` inside an MC² session. Set
+`MC2_VIDEO_WALLPAPER` in windowserver.conf to override the default video,
+or set it to an empty value to use the matching Aqua Flow still frame.
+Existing `MINIWM_VIDEO_WALLPAPER` settings still work when the new key is absent. Old
 `aqua-flow.mkv` and `aqua_0001-0600*.mkv` paths remain compatible.
 Aqua Flow uses the MC² personal-use license.
 
@@ -162,7 +167,7 @@ Changing package dependencies does not uninstall an existing Foot installation.
 On the Arch build host, check out an exact MC² commit, initialize assets and
 the Liquid Glass backend at their pinned revisions, then run
 `bash arch/build.sh /path/to/mc2 /path/to/empty-stage`.
-If the host has no Rust toolchain, verify the signature of the `mc2-0.1.2-13`
+If the host has no Rust toolchain, verify the signature of the `mc2-0.1.2-21`
 package, extract it separately and pass its root as
 `MC2_LIQUID_GLASS_ARTIFACTS=/path/to/extracted` so the two Liquid Glass files
 come from there instead of a source build. For a `git archive` source without
@@ -170,7 +175,7 @@ come from there instead of a source build. For a `git archive` source without
 `MC2_LIQUID_GLASS_REVISION=90b2f00fdd5365b40c89e47b92ccb73219abcb6e` from
 `git ls-tree` of the release commit. When reusing artifacts, the script always
 verifies both SHA-256 values and the pinned Liquid Glass revision. Set
-`MC2_PKGREL=21` for this release. Both split packages use that release number;
+`MC2_PKGREL=22` for this release. Both split packages use that release number;
 `mc2` requires the matching `mc2-wallpapers` version.
 Build WhiteSur from the pinned PKGBUILD under assets/icons/whitesur.
 Place its verified source archive in sources/ for upload alongside the release.
@@ -179,7 +184,7 @@ using the dedicated keyring. Write repo/x86_64/BUILD-INFO.txt with the MC²,
 asset and Liquid Glass commits. Commit the signed files and open a PR to
 `main`. The signed repository becomes available to `sudo pacman -Syu` as soon as
 the PR is merged; a GitHub Release is not required for pacman updates.
-Tag the merged commit with `v0.1.2-21`. GitHub Actions verifies the detached signatures
+Tag the merged commit with `v0.1.2-22`. GitHub Actions verifies the detached signatures
 and publishes the ready repository as the latest GitHub Release.
 
 ## Aqua Flow previews
