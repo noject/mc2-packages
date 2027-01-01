@@ -1,3 +1,44 @@
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+
+migrate_windowserver_uid() (
+    local config=$1 line key value old_uid= new_uid= staged
+    local assignment='^[[:blank:]]*(MINIWM_EXPERIMENT_UID|MC2_EXPERIMENT_UID)[[:blank:]]*=(.*)$'
+    local uid_value="^[[:blank:]]*([1-9][0-9]*|'[1-9][0-9]*'|\"[1-9][0-9]*\")[[:blank:]]*$"
+    [[ -f $config && ! -L $config ]] || fail "Нужен обычный файл $config."
+    while IFS= read -r line || [[ -n $line ]]; do
+        line=${line%$'\r'}
+        [[ $line =~ $assignment ]] || continue
+        key=${BASH_REMATCH[1]}
+        value=${BASH_REMATCH[2]}
+        [[ $value =~ $uid_value ]] || fail "Недопустимый UID в $key ($config)."
+        value=${BASH_REMATCH[1]}
+        value=${value//[\'\"]/}
+        (( ${#value} <= 10 && value < 4294967295 )) ||
+            fail "Недопустимый UID в $key ($config)."
+        case $key in
+            MINIWM_EXPERIMENT_UID)
+                [[ -z $old_uid || $old_uid == "$value" ]] || fail "Конфликт значений $key в $config."
+                old_uid=$value
+                ;;
+            MC2_EXPERIMENT_UID)
+                [[ -z $new_uid || $new_uid == "$value" ]] || fail "Конфликт значений $key в $config."
+                new_uid=$value
+                ;;
+        esac
+    done < "$config"
+    [[ -n $old_uid || -n $new_uid ]] || fail "Не задан UID пользователя в $config."
+    [[ -z $old_uid || -z $new_uid || $old_uid == "$new_uid" ]] ||
+        fail "MINIWM_EXPERIMENT_UID и MC2_EXPERIMENT_UID различаются в $config."
+    [[ -z $new_uid ]] || return 0
+
+    staged=$(mktemp -- "${config}.XXXXXXXX")
+    trap 'rm -f -- "$staged"' EXIT
+    cp --preserve=mode,ownership -- "$config" "$staged"
+    # Keep the old key so the original WindowServer still starts if pacman fails.
+    printf '\nMC2_EXPERIMENT_UID=%s\n' "$old_uid" >> "$staged"
+    mv -T -- "$staged" "$config"
+)
+
 reserve_mc2_consoles() {
     systemctl mask getty@tty4.service getty@tty5.service
 }
@@ -9,11 +50,13 @@ install_nautilus_launch() {
 }
 
 post_install() {
+    if [[ -e /etc/mc2/windowserver.conf ]]; then migrate_windowserver_uid /etc/mc2/windowserver.conf || return; fi
     reserve_mc2_consoles
     install_nautilus_launch
 }
 
 post_upgrade() {
+    if [[ -e /etc/mc2/windowserver.conf ]]; then migrate_windowserver_uid /etc/mc2/windowserver.conf || return; fi
     reserve_mc2_consoles
     install_nautilus_launch
 }

@@ -37,12 +37,7 @@ if [[ -n $prebuilt_liquid_glass ]]; then
     verify_sha "$clear_bin" a6bfac51952718f20bb34e8e760b60f8b06166dc6fd19422b069db55cf955072
     verify_sha "$glass_lib" ec50c20d6c4c612b53166eef32766f291fc2809916312a70c5ea9fefbef3d68b
 fi
-# Use the binary names expected by the launcher in the selected source release.
-windowserver=mc2-windowserver
-if ! grep -q '^mc2-windowserver mc2-windowserver-fx:' "$source_dir/backends/wayland/Makefile"; then
-    windowserver=miniwm-seat-experiment
-fi
-make_targets=(all "$windowserver" "$windowserver-fx" mc2-session-services mc2-greeter-auth install install-gtk-menu)
+make_targets=(all mc2-windowserver mc2-windowserver-fx mc2-session-services mc2-greeter-auth install install-gtk-menu)
 if [[ -z $prebuilt_liquid_glass ]]; then
     make_targets+=(install-material-backend)
 fi
@@ -51,19 +46,18 @@ make -j"${MC2_JOBS:-4}" -C "$source_dir/backends/wayland" "${make_targets[@]}" \
 base="$source_dir/backends/wayland/experiments/persistent-seat"
 root="$stage/usr/local/libexec/mc2-dde"
 install -d "$root"
-install -m755 "$source_dir/backends/wayland/$windowserver" "$source_dir/backends/wayland/$windowserver-fx" \
-    "$source_dir"/backends/wayland/{mc2-session-services,mc2-greeter-auth} \
+install -m755 "$source_dir"/backends/wayland/{mc2-windowserver,mc2-windowserver-fx,mc2-session-services,mc2-greeter-auth} \
     "$base"/{mc2-windowserver-launch,mc2-xwayland-launch} "$root/"
 install -m644 "$base"/{connect.py,mc2-dde-vt.py,session-manager.py} "$root/"
 for unit in "$base"/systemd/mc2-dde-*.{service,socket}; do
     install -Dm644 "$unit" "$stage/usr/lib/systemd/system/${unit##*/}"
 done
-sed -i '/^EnvironmentFile=/i Environment=MC2_CLEAR_RENDERER=/usr/local/bin/miniwm-usa-clear MC2_XWAYLAND_LAUNCHER=/usr/local/libexec/mc2-dde/mc2-xwayland-launch' \
+sed -i '/^EnvironmentFile=/i Environment=MC2_CLEAR_RENDERER=/usr/local/bin/mc2-usa-clear MC2_XWAYLAND_LAUNCHER=/usr/local/libexec/mc2-dde/mc2-xwayland-launch' \
     "$stage/usr/lib/systemd/system/mc2-dde-windowserver.service"
 install -Dm644 "$base/systemd/mc2-greeter.pam" "$stage/etc/pam.d/mc2-greeter"
 install -Dm644 "$base/systemd/mc2-windowserver.conf" "$stage/usr/lib/sysusers.d/mc2-windowserver.conf"
 install -Dm644 "$source_dir/LICENSE" "$stage/usr/share/licenses/mc2/LICENSE"
-wallpapers="$stage/usr/local/share/miniwm/wallpapers"
+wallpapers="$stage/usr/local/share/mc2/wallpapers"
 # Preserve paths used by early packages and manual WindowServer configurations.
 ln -s aqua-flow-light.mkv "$wallpapers/aqua_0001-0600.mkv"
 ln -s aqua-flow-light.mkv "$wallpapers/aqua_0001-0600-light.mkv"
@@ -80,7 +74,7 @@ while IFS= read -r -d '' file; do
 done < <(find "$wallpapers" -mindepth 1 -maxdepth 1 -print0)
 if [[ -n $prebuilt_liquid_glass ]]; then
     install -Dm755 "$glass_lib" "$stage/usr/lib/libliquid_glass_core.so"
-    install -Dm755 "$clear_bin" "$stage/usr/local/bin/miniwm-usa-clear"
+    install -Dm755 "$clear_bin" "$stage/usr/local/bin/mc2-usa-clear"
 else
     install -d "$stage/usr/lib"
     mv "$stage/usr/local/lib/libliquid_glass_core.so" "$stage/usr/lib/"

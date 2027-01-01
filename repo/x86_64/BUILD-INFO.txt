@@ -1,21 +1,22 @@
-MC² 0.1.2-21 for x86_64
+MC² 0.1.2-22 for x86_64
 
-MC² source: https://github.com/tashckinov/mc2/tree/7039d11
-Packaging recipe: https://github.com/noject/mc2-packages/tree/0ef3a7b
-Assets (0.1.2): bb87f50ae7f310e313bfccb724e12458a50a980e.
-Liquid Glass: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e; both prebuilt artifacts were taken from the signed 0.1.2-20 package and checked against pinned SHA-256 values.
-Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36 (unchanged).
+MC² source: https://github.com/tashckinov/mc2/tree/0182f5bb6ef951e82b5753168138c165ac87f470
+Packaging recipe: 763bab5
+Assets: bb87f50ae7f310e313bfccb724e12458a50a980e
+Liquid Glass: 90b2f00fdd5365b40c89e47b92ccb73219abcb6e
+Prebuilt artifacts reused from signed 0.1.2-21 and checked against pinned SHA-256 values.
+Signing fingerprint: 1F3E674C6AD647101736F3C95834AD8B54A3AF36
 
-Changes:
-- Russian and English localization for Files, FBI, Control Center, Wayland panel widgets, and the lock screen.
-- Files and terminal shortcuts offer a chooser when no default is configured; Files can open a local folder in a terminal.
-- Settings adds brightness and window decorations, compacts display and sound controls, and uses white text on accent selections.
-- The persistent-seat executables are now named mc2-windowserver and mc2-windowserver-fx. The launcher and service were updated together; the journal tag is MC².
-- Both split packages advance together. Aqua Flow, WhiteSur and the optional Foot dependency remain available.
+Includes all merged MC² changes through 0182f5b, including user data migration, clipboard flushing and legacy developer desktop filtering.
+Packaging uses renamed mc2 paths and executables, migrates the WindowServer UID key without executing configuration contents, and retains legacy wallpaper paths via per-file symlinks.
+Both mc2 and mc2-wallpapers advance to 0.1.2-22. WhiteSur remains 2026.09.10-1.
 
-Verification:
-- On mc2: default-application and terminal working-directory tests, contrast, Settings Core and the FBI Wayland session suite passed on the same source tree.
-- All package and repository database signatures verified against the existing release key. Package contents, root ownership and new executable names checked. makepkg emitted a libfakeroot warning but completed successfully.
-- Isolated signed pacman -Syu resolution passed for upgrade from 0.1.2-20, upgrade without wallpapers, and fresh installation. No live system upgrade was performed.
-
-Publication: merge this package PR into main, then tag the merged commit v0.1.2-21. Users with [mc2] configured can run sudo pacman -Syu and restart the graphical session or reboot. No key or repository configuration change is needed on package-managed installations.
+Verification on ssh mc2:
+- Full package build with Pixman and SceneFX passed.
+- Settings, FBI session and Wayland/XWayland clipboard checks passed.
+- UID migration tests passed, including repeated migration, conflicts and invalid data.
+- Package and repository detached signatures verified.
+- Isolated signed pacman resolution passed for upgrade from 0.1.2-21, upgrade without wallpapers and fresh installation.
+- New WindowServer and renderer executable paths verified in the package.
+No live package installation or fresh password login was performed.
+Build logs saved in /home/bill/mc2-release22-logs.

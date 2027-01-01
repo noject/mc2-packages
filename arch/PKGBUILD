@@ -17,17 +17,21 @@ package_mc2() {
     backup=('etc/pam.d/mc2-greeter')
     install=mc2.install
     cp -a "$MC2_STAGE/." "$pkgdir/"
-    rm -r -- "$pkgdir/usr/local/share/miniwm/wallpapers"
-    rm -- "$pkgdir/usr/local/share/licenses/miniwm-wayland/LICENSE-Aqua-Flow.txt"
+    rm -r -- "$pkgdir/usr/local/share/mc2/wallpapers"
+    rm -- "$pkgdir/usr/local/share/licenses/mc2-wayland/LICENSE-Aqua-Flow.txt"
 }
 
 package_mc2-wallpapers() {
     pkgdesc='MC² Aqua Flow light and dark wallpapers'
     license=('MIT' 'custom:MC2-Personal-Use')
     depends=()
-    install -d "$pkgdir/usr/local/share/miniwm"
-    cp -a "$MC2_STAGE/usr/local/share/miniwm/wallpapers" "$pkgdir/usr/local/share/miniwm/"
+    local share="$pkgdir/usr/local/share" wallpaper
+    install -d "$share/mc2" "$share/miniwm/wallpapers"
+    cp -a "$MC2_STAGE/usr/local/share/mc2/wallpapers" "$share/mc2/"
+    for wallpaper in "$share/mc2/wallpapers/"*; do
+        ln -s "../../mc2/wallpapers/${wallpaper##*/}" "$share/miniwm/wallpapers/"
+    done
     install -Dm644 "$MC2_SOURCE/assets/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 "$MC2_STAGE/usr/local/share/licenses/miniwm-wayland/LICENSE-Aqua-Flow.txt" \
+    install -Dm644 "$MC2_STAGE/usr/local/share/licenses/mc2-wayland/LICENSE-Aqua-Flow.txt" \
         "$pkgdir/usr/share/licenses/$pkgname/LICENSE-Aqua-Flow.txt"
 }
